@@ -1,5 +1,5 @@
 /** Verze aplikace – musí být shodná s package.json a s APP_VERSION v public/index.html (hlídá test). */
-export const VERSION = '2.0.0';
+export const VERSION = '2.0.1';
 
 /**
  * Čtení proměnné prostředí. Na Netlify má přednost `Netlify.env.get()` (tak se spolehlivě dostanou

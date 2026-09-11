@@ -2,6 +2,9 @@
 
 Verze je v patičce webu, v `package.json`, v `src/config.mjs` a vrací ji `GET /api/health` (test hlídá shodu).
 
+## 2.0.1 – 2026-09-11
+- Popisek zdroje u pohledu „Obě firmy“ uvádí obě databáze (Helios004 + Helios005).
+
 ## 2.0.0 – 2026-09-11
 - Data živě z účetního deníku HELIOS (Helios004 DATEC, Helios005 CLB) vlastní Netlify funkcí `/api/vysledky`, přes server jhn-apps – bez Make.
 - Import hlavní knihy do CLB1 (tlačítko „Načtení HK“, dva scénáře Make) odstraněn – není potřeba.

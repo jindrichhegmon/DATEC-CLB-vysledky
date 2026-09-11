@@ -368,7 +368,7 @@
   /* ======================= konfigurace ======================= */
   // Data načítá vlastní API tohoto webu (Netlify Function /api/vysledky), které čte přímo
   // z účetního deníku HELIOS (přes server jhn-apps) a tabulku pojišťoven z CLB1. Bez Make.
-  const APP_VERSION = "2.0.0";   // musí odpovídat src/config.mjs a package.json (hlídá test); změny viz CHANGELOG.md
+  const APP_VERSION = "2.0.1";   // musí odpovídat src/config.mjs a package.json (hlídá test); změny viz CHANGELOG.md
   const DATA_URL = "/api/vysledky";
   const KEY_COOKIE = "vysledky_key", KEY_STORE = "vysledky.apiKey", KEY_DAYS = 365;
 
@@ -584,7 +584,7 @@
       : '<span class="pill snapshot"><span class="dot"></span>Snímek dat z ' + esc(fmtDatum(SNAPSHOT_AT)) + "</span>");
     const z = state.zdroje;
     const zdroj = state.firma === "celkem"
-      ? (z ? "součet DATEC + Centrum LB · " + z.datec.replace(/ \(přes.*$/, "") + (z.cesta ? " " + z.cesta : "") : "účetní deník HELIOS · součet DATEC + Centrum LB")
+      ? (z && z.celkem ? z.celkem : "součet DATEC + Centrum LB · účetní deník HELIOS (Helios004 + Helios005)")
       : (z ? z[state.firma] : "účetní deník HELIOS (Helios004 / Helios005)");
     parts.push("<span>Zdroj: " + esc(zdroj) + (state.firma === "clb" ? " · pojišťovny: " + esc(z ? z.poj : "CLB1 · SOFT-CLB-POJISTOVNY (Medistar)") : "") + "</span>");
     if (state.errors.length) parts.push('<span class="neg">Nepodařilo se načíst: ' + esc(state.errors.join(" · ")) + "</span>");

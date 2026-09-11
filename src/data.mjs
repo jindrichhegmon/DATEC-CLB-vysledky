@@ -75,6 +75,7 @@ export function zdroje() {
   const pres = env('JHN_APPS_URL') ? ` (přes jhn-apps ${env('JHN_APPS_URL').replace(/^https?:\/\//, '')})` : '';
   const out = {};
   for (const [key, f] of Object.entries(FIRMY)) out[key] = `HELIOS ${databaseName(f.spojeni)} · TabDenik · náklady 5xx (MD−DAL), výnosy 6xx (DAL−MD), běžné zápisy${pres}`;
+  out.celkem = `součet DATEC + Centrum LB · HELIOS ${databaseName('datec')} + ${databaseName('clb')} · TabDenik · náklady 5xx (MD−DAL), výnosy 6xx (DAL−MD), běžné zápisy${pres}`;
   out.poj = `${databaseName('clb1')} · dbo.[SOFT-CLB-POJISTOVNY] (Medistar)${pres}`;
   out.cesta = pres.trim();
   return out;

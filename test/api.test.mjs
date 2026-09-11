@@ -28,7 +28,7 @@ test('vysledky: 13 měsíců + Celkem za rok, pojišťovny, zdroje', async () =>
   assert.equal(Math.round(celkem.naklady), Math.round(vRoce.reduce((a, r) => a + r.naklady, 0)));
   assert.equal(Math.round(celkem.rozdil), Math.round(celkem.vynosy - celkem.naklady));
   assert.equal(j.poj.length, 3); assert.equal(j.poj[1].pracoviste, 'Ambulance léčby bolesti', 'oprava překlepu z Medistaru');
-  assert.match(j.zdroje.datec, /Helios004 · TabDenik/); assert.match(j.zdroje.clb, /Helios005/); assert.match(j.zdroje.poj, /SOFT-CLB-POJISTOVNY/);
+  assert.match(j.zdroje.datec, /Helios004 · TabDenik/); assert.match(j.zdroje.clb, /Helios005/); assert.match(j.zdroje.poj, /SOFT-CLB-POJISTOVNY/); assert.match(j.zdroje.celkem, /Helios004 \+ Helios005/);
   assert.deepEqual(j.chyby, []);
   const q = db.calls.filter(c => /TabDenik/.test(c.sqlText));
   assert.deepEqual(q.map(c => c.conn), ['datec', 'clb']); assert.equal(q[0].params.mesicu, 12);
