@@ -1,0 +1,15 @@
+{
+  "name": "datec-clb-vysledky",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Průběžné výsledky DATEC · Centrum LB – náklady a výnosy živě z účetního deníku HELIOS (přes jhn-apps) a pojišťovny z CLB1, bez Make",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "dev": "node test/dev-server.mjs",
+    "dev:netlify": "npx netlify dev"
+  },
+  "dependencies": {
+    "mssql": "^11.0.2"
+  }
+}
