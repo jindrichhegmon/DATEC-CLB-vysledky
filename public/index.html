@@ -2,6 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
+<script src="/portal-vstup.js"></script><!-- přístup jen přes DATEC Portál, musí být první skript -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Výsledky DATEC · Centrum LB</title>
@@ -398,15 +399,7 @@
       const res = await fetch(path, { cache: "no-store", signal, headers: key ? { "x-app-key": key } : {} });
       const txt = await res.text();
       let j = null; try { j = JSON.parse(txt); } catch (e) { throw new Error("neočekávaná odpověď serveru: " + txt.slice(0, 120)); }
-      if (res.status === 401) {
-        if (getKey() !== key) continue;
-        const msg = key
-          ? "Server zadaný klíč NEPŘIJAL (" + ((j && j.error) || "") + ").\nZkontrolujte API_KEY v Netlify a zadejte klíč znovu:"
-          : "Zadejte přístupový klíč API (API_KEY). Uloží se do cookie na 1 rok.";
-        const k = window.prompt(msg, key || "");
-        if (k == null) { setKey(""); throw new Error("bez přístupového klíče"); }
-        setKey(k); continue;
-      }
+      if (res.status === 401 || res.status === 403) throw new Error((j && j.error) || "Agenda se otevírá jen z DATEC Portálu."); // výzvu ukáže portal-vstup.js
       if (!res.ok || j.ok === false) throw new Error((j && j.error) || ("server vrátil HTTP " + res.status));
       return j;
     }

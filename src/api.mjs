@@ -33,15 +33,18 @@ function keyOk(req, expected) {
   return a.length === b.length && timingSafeEqual(a, b);
 }
 
-export function createHandler({ db, appKey = '' }) {
+export function createHandler({ db, appKey = '', pristup = null }) {
   return async function handle(req) {
     const url = new URL(req.url);
     const path = url.pathname.replace(/\/+$/, '');
     const method = req.method.toUpperCase();
 
-    if (path === '/api/health') return json({ ok: true, cas: new Date().toISOString(), verze: VERSION, chraneno: !!appKey, klicDelka: appKey.length, zdroj: db.zdroj || null });
+    if (path === '/api/health') return json({ ok: true, cas: new Date().toISOString(), verze: VERSION, chraneno: !!pristup || !!appKey, zdroj: db.zdroj || null });
     if (method !== 'GET') return json({ ok: false, error: 'Povolena je jen metoda GET.' }, 405);
-    if (!keyOk(req, appKey)) {
+    if (pristup) { // produkce: přístup jen se vstupenkou z DATEC Portálu (src/portal-vstup.mjs)
+      const p = await pristup(req);
+      if (!p.ok) return json({ ok: false, error: p.error, portal: true }, p.status);
+    } else if (!keyOk(req, appKey)) {
       const g = givenKey(req);
       return json({ ok: false, error: g ? `Přístupový klíč nebyl přijat (zadáno ${g.length} znaků, na serveru je API_KEY o ${appKey.length} znacích).` : 'Chybí přístupový klíč.', klicDelka: appKey.length, zadanoDelka: g.length }, 401);
     }
